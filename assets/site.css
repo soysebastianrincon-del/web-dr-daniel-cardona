@@ -1,0 +1,214 @@
+@font-face{font-family:"Urbanist";src:url(fonts/urbanist.woff2) format("woff2");font-weight:500 700;font-display:swap}
+@font-face{font-family:"Figtree";src:url(fonts/figtree.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{
+  --ink:#0F1B2A;--ink-2:#1C2B3D;--paper:#F4F1EC;--stone:#E7E1D7;--line:#D6CFC3;
+  --accent:#3B6684;--accent-ink:#2C5069;--muted:#556170;--wa:#1F8F55;
+  --r:14px;--wrap:1160px;--pad:clamp(20px,5vw,40px);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 "Figtree",system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;text-rendering:optimizeLegibility}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Urbanist",system-ui,sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0 0 .5em;text-wrap:balance}
+h1{font-size:clamp(2.3rem,7.2vw,4.4rem)}
+h2{font-size:clamp(1.8rem,4.6vw,3rem)}
+h3{font-size:1.3rem;letter-spacing:-.01em;line-height:1.2}
+p{margin:0 0 1em;text-wrap:pretty}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+.lead{font-size:clamp(1.08rem,2.2vw,1.25rem);color:var(--muted);max-width:60ch}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--paper);padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* Header */
+.hdr{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:1px solid transparent;transition:border-color .2s}
+.hdr.scrolled{border-color:var(--line)}
+.hdr .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.brand img{height:38px;width:auto}
+.nav{display:none}
+.nav a{text-decoration:none;font-weight:500;font-size:.98rem;padding:8px 4px;color:var(--ink-2)}
+.nav a:hover{color:var(--accent)}
+.nav a[aria-current=page]{color:var(--accent)}
+.menu-btn{display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;border:1px solid var(--line);border-radius:12px;background:transparent;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:22px;height:22px}
+.mnav{position:fixed;inset:68px 0 0 0;background:var(--paper);padding:12px var(--pad) calc(120px + env(safe-area-inset-bottom));overflow:auto;display:none;z-index:49;overscroll-behavior:contain}
+.mnav.open{display:block}
+.mnav a{display:flex;justify-content:space-between;align-items:center;min-height:56px;border-bottom:1px solid var(--line);text-decoration:none;font:600 1.15rem "Urbanist",sans-serif}
+.mnav .sub a{font:500 1rem "Figtree",sans-serif;min-height:48px;padding-left:16px;color:var(--muted)}
+.mnav .btn{margin-top:24px;width:100%}
+.hdr .cta-desk{display:none}
+@media(min-width:980px){
+  .nav{display:flex;gap:26px;align-items:center}
+  .menu-btn,.mnav{display:none!important}
+  .hdr .cta-desk{display:inline-flex}
+  .brand img{height:44px}
+}
+.dd{position:relative}
+.dd-panel{position:absolute;top:100%;left:-16px;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:8px;min-width:250px;box-shadow:0 18px 40px -18px rgba(15,27,42,.35);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s var(--ease),transform .18s var(--ease),visibility .18s}
+.dd:hover .dd-panel,.dd:focus-within .dd-panel{opacity:1;visibility:visible;transform:none}
+.dd-panel a{display:block;padding:10px 12px;border-radius:10px}
+.dd-panel a:hover{background:var(--paper)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;font:600 1rem "Figtree",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .15s var(--ease),background .2s,color .2s;touch-action:manipulation;user-select:none}
+.btn:active{transform:scale(.97)}
+.btn svg{width:20px;height:20px;flex:none}
+.btn-main{background:var(--ink);color:var(--paper)}
+.btn-main:hover{background:var(--accent-ink)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#18764a}
+.btn-light{background:var(--paper);color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:560px){.btns .btn{flex:1 1 100%}}
+
+/* Hero */
+.hero{padding:28px 0 56px}
+.hero-grid{display:grid;gap:28px}
+.hero h1{margin-bottom:.35em}
+.hero .who{font-weight:600;color:var(--accent);margin-bottom:14px}
+.hero-photo{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--stone)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero-note{margin-top:22px;font-size:.95rem;color:var(--muted);display:flex;gap:10px;align-items:flex-start}
+.hero-note svg{flex:none;width:20px;height:20px;margin-top:3px;color:var(--accent)}
+@media(min-width:900px){
+  .hero{padding:56px 0 96px}
+  .hero-grid{grid-template-columns:1.1fr .9fr;align-items:center;gap:64px}
+}
+
+/* Sections */
+.sec{padding:clamp(64px,10vw,120px) 0}
+.sec-dark{background:var(--ink);color:var(--paper)}
+.sec-dark .lead,.sec-dark .muted{color:#B9C2CC}
+.sec-stone{background:var(--stone)}
+.sec-head{max-width:720px;margin-bottom:clamp(32px,5vw,56px)}
+.muted{color:var(--muted)}
+
+/* Lipedema split */
+.split{display:grid;gap:36px}
+@media(min-width:900px){.split{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.split.rev>:first-child{order:2}}
+.signs{list-style:none;padding:0;margin:24px 0 32px;display:grid;gap:0}
+.signs li{padding:14px 0;border-top:1px solid rgba(244,241,236,.18);display:flex;gap:14px;align-items:baseline}
+.sec:not(.sec-dark) .signs li{border-color:var(--line)}
+.signs li b{font-family:"Urbanist";font-weight:700;min-width:28px;color:var(--accent)}
+.sec-dark .signs li b{color:#9DBBD1}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair figure{margin:0;border-radius:var(--r);overflow:hidden;background:#000}
+.pair figcaption{font-size:.85rem;padding:10px 12px;color:#B9C2CC;background:var(--ink-2)}
+
+/* Procedures */
+.procs{display:grid;gap:0;border-top:1px solid var(--line)}
+.proc{display:grid;grid-template-columns:1fr auto;align-items:center;gap:18px;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none;transition:padding .25s var(--ease)}
+.proc h3{margin:0 0 4px;font-size:clamp(1.3rem,3vw,1.7rem)}
+.proc p{margin:0;color:var(--muted);font-size:.98rem}
+.proc .arr{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .2s,color .2s,border-color .2s}
+.proc .arr svg{width:20px;height:20px}
+@media(hover:hover){.proc:hover{padding-left:12px}.proc:hover .arr{background:var(--ink);color:var(--paper);border-color:var(--ink)}}
+
+/* About */
+.about-photo{border-radius:22px;overflow:hidden;aspect-ratio:3/4;background:var(--stone)}
+.about-photo img{width:100%;height:100%;object-fit:cover}
+.facts{list-style:none;padding:0;margin:24px 0}
+.facts li{padding:12px 0;border-top:1px solid var(--line);display:flex;gap:12px}
+.facts svg{width:20px;height:20px;color:var(--accent);flex:none;margin-top:4px}
+
+/* Steps */
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 22px 70px;position:relative;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:22px;top:20px;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:700 .95rem "Urbanist"}
+.steps h3{margin-bottom:4px;font-size:1.15rem}
+.steps p{margin:0;color:var(--muted)}
+@media(min-width:900px){.steps{grid-template-columns:repeat(5,1fr)}.steps li{padding:68px 20px 22px}.steps li::before{top:20px;left:20px}}
+
+/* Quotes */
+.quotes{display:grid;gap:16px}
+@media(min-width:900px){.quotes{grid-template-columns:repeat(3,1fr)}}
+.quote{margin:0;background:var(--ink-2);border-radius:var(--r);padding:26px}
+.quote p{font-size:1.08rem;margin-bottom:16px;color:var(--paper)}
+.quote footer{color:#9DAAB8;font-size:.92rem}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line);max-width:860px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;padding:14px 0;font:600 1.12rem/1.35 "Urbanist",sans-serif}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pl{flex:none;width:28px;height:28px;position:relative}
+.faq summary .pl::before,.faq summary .pl::after{content:"";position:absolute;left:6px;right:6px;top:13px;height:2px;background:currentColor;transition:transform .2s var(--ease)}
+.faq summary .pl::after{transform:rotate(90deg)}
+.faq details[open] summary .pl::after{transform:rotate(0)}
+.faq .ans{padding:0 0 20px;color:var(--muted);max-width:70ch}
+
+/* Agenda */
+.agenda{display:grid;gap:36px}
+@media(min-width:900px){.agenda{grid-template-columns:.9fr 1.1fr;gap:64px}}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(22px,4vw,36px)}
+.field{display:grid;gap:6px;margin-bottom:16px}
+.field label{font-weight:600;font-size:.95rem}
+.field small{color:var(--muted);font-size:.85rem}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;min-height:52px;padding:12px 14px;width:100%}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.row2{display:grid;gap:0 14px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+.check{display:flex;gap:12px;align-items:flex-start;font-size:.92rem;margin:6px 0 14px;line-height:1.45}
+.check input{width:22px;height:22px;min-height:0;flex:none;margin-top:1px;accent-color:var(--ink)}
+.err{color:#A3302A;font-size:.9rem;min-height:1.2em;margin:0 0 10px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.contact-list{list-style:none;padding:0;margin:24px 0}
+.contact-list li{display:flex;gap:14px;padding:14px 0;border-top:1px solid var(--line)}
+.contact-list svg{width:22px;height:22px;color:var(--accent);flex:none;margin-top:2px}
+.contact-list a{font-weight:600}
+.price{font:700 1.6rem "Urbanist";display:block}
+
+/* Page header (inner) */
+.phead{padding:32px 0 48px}
+.crumbs{font-size:.9rem;color:var(--muted);margin-bottom:18px}
+.crumbs a{text-decoration:none}
+.crumbs a:hover{text-decoration:underline}
+.prose{max-width:72ch}
+.prose h2{font-size:clamp(1.5rem,3.4vw,2.1rem);margin-top:1.6em}
+.prose ul{padding-left:1.2em}
+.prose li{margin-bottom:.4em}
+.note{font-size:.9rem;color:var(--muted);border-left:3px solid var(--accent);padding:6px 0 6px 14px;margin:24px 0}
+.pend{background:#FFF1C9;color:#5A4300;padding:0 4px;border-radius:4px}
+
+/* Footer */
+.ftr{background:var(--ink);color:#C3CBD4;padding:64px 0 calc(110px + env(safe-area-inset-bottom));font-size:.95rem}
+@media(min-width:980px){.ftr{padding-bottom:40px}}
+.ftr-grid{display:grid;gap:36px}
+@media(min-width:900px){.ftr-grid{grid-template-columns:1.3fr 1fr 1fr}}
+.ftr h3{color:var(--paper);font-size:1.05rem;margin-bottom:12px}
+.ftr ul{list-style:none;padding:0;margin:0}
+.ftr li{margin:0 0 4px}
+.ftr a{text-decoration:none;display:inline-block;padding:6px 0}
+.ftr a:hover{color:var(--paper)}
+.ftr .legal{border-top:1px solid #2A3A4D;margin-top:44px;padding-top:22px;font-size:.85rem;color:#8E9BAA}
+.ftr .legal button{background:none;border:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer;padding:6px 0}
+.ftr img{height:46px;width:auto;margin-bottom:18px}
+
+/* Mobile bottom bar */
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--paper);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:grid;grid-template-columns:1fr auto;gap:10px;transform:translateY(110%);transition:transform .3s var(--ease)}
+.mbar.show{transform:none}
+.mbar .btn{min-height:50px}
+.mbar .call{width:50px;padding:0;border:1px solid var(--line);background:#fff;color:var(--ink)}
+@media(min-width:980px){.mbar{display:none}}
+
+/* Cookies */
+.ck{position:fixed;z-index:60;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 24px 60px -20px rgba(15,27,42,.45);display:none}
+.ck.show{display:block}
+.ck p{font-size:.92rem;margin-bottom:14px}
+.ck .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ck .btn{min-height:48px;padding:0 12px}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+.no-js .rv{opacity:1;transform:none}
+.nav a.btn{color:var(--paper);padding:0 22px;min-height:46px}
+.nav a.btn:hover{color:var(--paper)}
+@media(max-width:979px){.ck{bottom:calc(84px + env(safe-area-inset-bottom))}}
